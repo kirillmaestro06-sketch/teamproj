@@ -10,6 +10,12 @@ namespace MagazineProject.Part1
             Magazine magazine = new Magazine();
             Console.WriteLine(magazine.ToShortString());
 
+            Console.WriteLine("\n=== 2. Индексатор ===");
+            Console.WriteLine($"Weekly:  {magazine[Frequency.Weekly]}");
+            Console.WriteLine($"Monthly: {magazine[Frequency.Monthly]}");
+            Console.WriteLine($"Yearly:  {magazine[Frequency.Yearly]}");
+
+            Console.WriteLine("\n=== 3. Свойства и ToString() ===");
             Person author = new Person("Анна", "Смирнова", new DateTime(1990, 5, 14));
             magazine.Title = "Мир технологий";
             magazine.Frequency = Frequency.Weekly;

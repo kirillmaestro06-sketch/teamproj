@@ -51,6 +51,11 @@ namespace MagazineProject.Part1
             set { articles = value ?? new Article[0]; }
         }
 
+        public bool this[Frequency value]
+        {
+            get { return frequency == value; }
+        }
+
         private string GetInfo()
         {
             return $"Журнал «{title}», периодичность: {frequency}, " +
