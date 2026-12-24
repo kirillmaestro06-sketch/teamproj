@@ -9,8 +9,8 @@ namespace MagazineProject
         {
             Console.OutputEncoding = Encoding.UTF8;
             Person author = new Person("Анна", "Смирнова", new DateTime(1990, 5, 14));
-            author.BirthYear = 1991;
-            Console.WriteLine(author);
+            Article article = new Article(author, "Язык C# сегодня", 4.5);
+            Console.WriteLine(article);
         }
     }
 }
