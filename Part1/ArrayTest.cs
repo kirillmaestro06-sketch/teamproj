@@ -6,11 +6,44 @@ namespace MagazineProject.Part1
     class ArrayTest
     {
         const int Repeats = 100;
+        const int MaxElements = 1000000;
+
+        static bool ReadSizes(out int nrow, out int ncolumn)
+        {
+            char[] separators = { ' ', ',', ';', ':' };
+
+            while (true)
+            {
+                Console.WriteLine("Введите число строк и столбцов одной строкой.");
+                Console.Write("Разделители: пробел, запятая, точка с запятой, двоеточие " +
+                              "(например, 1000 1000): ");
+
+                var input = Console.ReadLine();
+                if (input == null)
+                {
+                    nrow = ncolumn = 0;
+                    return false;
+                }
+
+                string[] parts = input.Split(separators, StringSplitOptions.RemoveEmptyEntries);
+                if (parts.Length == 2
+                    && int.TryParse(parts[0], out nrow)
+                    && int.TryParse(parts[1], out ncolumn)
+                    && nrow > 0 && ncolumn > 0
+                    && (long)nrow * ncolumn <= MaxElements)
+                {
+                    return true;
+                }
+
+                Console.WriteLine("Ошибка: нужны два целых положительных числа, " +
+                                  $"их произведение не больше {MaxElements}.");
+            }
+        }
 
         public static void CompareArrays()
         {
-            int nrow = 300;
-            int ncolumn = 500;
+            int nrow, ncolumn;
+            if (!ReadSizes(out nrow, out ncolumn)) return;
             int total = nrow * ncolumn;
 
             // Одномерный массив
@@ -28,9 +61,6 @@ namespace MagazineProject.Part1
             for (int i = 0; i < nrow; i++)
             {
                 int length = ncolumn;
-                // Для пары строк сумма длин равна двум исходным строкам.
-                if (ncolumn > 1 && i < nrow / 2 * 2)
-                    length += i % 2 == 0 ? -1 : 1;
                 jagged[i] = new Article[length];
                 for (int j = 0; j < length; j++)
                     jagged[i][j] = new Article();
