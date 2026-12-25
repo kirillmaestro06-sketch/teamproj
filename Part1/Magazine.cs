@@ -69,6 +69,15 @@ namespace MagazineProject.Part1
             get { return frequency == value; }
         }
 
+        public void AddArticles(params Article[] newArticles)
+        {
+            if (newArticles == null) return;
+
+            int oldLength = articles.Length;
+            Array.Resize(ref articles, oldLength + newArticles.Length);
+            Array.Copy(newArticles, 0, articles, oldLength, newArticles.Length);
+        }
+
         private string GetInfo()
         {
             return $"Журнал «{title}», периодичность: {frequency}, " +
