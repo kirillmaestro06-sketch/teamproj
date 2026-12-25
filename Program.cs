@@ -9,6 +9,7 @@ namespace MagazineProject
         {
             Console.OutputEncoding = Encoding.UTF8;
             Part1.Demo.Run();
+            Part1.ArrayTest.CompareArrays();
         }
     }
 }
