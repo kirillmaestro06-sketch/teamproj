@@ -51,6 +51,19 @@ namespace MagazineProject.Part1
             set { articles = value ?? new Article[0]; }
         }
 
+        public double AverageRating
+        {
+            get
+            {
+                if (articles.Length == 0) return 0.0;
+
+                double sum = 0;
+                foreach (Article article in articles)
+                    sum += article.Rating;
+                return sum / articles.Length;
+            }
+        }
+
         public bool this[Frequency value]
         {
             get { return frequency == value; }
@@ -76,7 +89,7 @@ namespace MagazineProject.Part1
 
         public virtual string ToShortString()
         {
-            return $"{GetInfo()}";
+            return $"{GetInfo()}, средний рейтинг статей: {AverageRating:F2}";
         }
     }
 }
