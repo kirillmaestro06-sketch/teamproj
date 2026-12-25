@@ -61,6 +61,9 @@ namespace MagazineProject.Part1
             for (int i = 0; i < nrow; i++)
             {
                 int length = ncolumn;
+                // Для пары строк сумма длин равна двум исходным строкам.
+                if (ncolumn > 1 && i < nrow / 2 * 2)
+                    length += i % 2 == 0 ? -1 : 1;
                 jagged[i] = new Article[length];
                 for (int j = 0; j < length; j++)
                     jagged[i][j] = new Article();
