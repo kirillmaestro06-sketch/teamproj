@@ -2,7 +2,7 @@ using System;
 
 namespace MagazineProject
 {
-    class Article
+    class Article : IRateAndCopy
     {
         public Person Author { get; set; }
         public string Title { get; set; }
@@ -20,6 +20,11 @@ namespace MagazineProject
         public override string ToString()
         {
             return $"«{Title}», автор: {Author}, рейтинг: {Rating:F2}";
+        }
+
+        public virtual object DeepCopy()
+        {
+            return new Article((Person)Author.DeepCopy(), Title, Rating);
         }
     }
 }
