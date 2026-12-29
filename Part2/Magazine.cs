@@ -4,7 +4,7 @@ using System.Text;
 
 namespace MagazineProject.Part2
 {
-    class Magazine : Edition
+    class Magazine : Edition, IRateAndCopy
     {
         private Frequency frequency;
         private ArrayList editors = new ArrayList();
@@ -106,6 +106,14 @@ namespace MagazineProject.Part2
         public virtual string ToShortString()
         {
             return $"{GetInfo()}, средний рейтинг статей: {AverageRating:F2}";
+        }
+
+        public override object DeepCopy()
+        {
+            var copy = new Magazine(title, frequency, releaseDate, circulation);
+            foreach (Person p in editors) copy.editors.Add(p.DeepCopy());
+            foreach (Article a in articles) copy.articles.Add(a.DeepCopy());
+            return copy;
         }
     }
 }

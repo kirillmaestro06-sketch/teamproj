@@ -37,6 +37,16 @@ namespace MagazineProject.Part2
 
             Console.WriteLine("\n=== 4. Свойство Edition ===");
             Console.WriteLine(magazine.Edition);
+
+            Console.WriteLine("\n=== 5. DeepCopy ===");
+            var copy = (Magazine)magazine.DeepCopy();
+            magazine.Title = "Разработчик";
+            magazine.Circulation = 7000;
+            petrov.Surname = "Сидоров";
+            ((Article)magazine.Articles[1]).Rating = 5.0;
+            magazine.AddArticles(new Article(kozlova, "Паттерны проектирования", 4.5));
+            Console.WriteLine("Копия:\n" + copy);
+            Console.WriteLine("Изменённый оригинал:\n" + magazine);
         }
     }
 }
