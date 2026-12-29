@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 
 namespace MagazineProject.Part2
 {
@@ -18,6 +19,21 @@ namespace MagazineProject.Part2
             Console.WriteLine("\n=== 2. Некорректный тираж ===");
             try { e1.Circulation = -5; }
             catch (ArgumentException ex) { Console.WriteLine(ex.Message); }
+
+            Console.WriteLine("\n=== 3. Объект Magazine ===");
+            var petrov = new Person("Пётр", "Петров", new DateTime(1985, 3, 12));
+            var smirnov = new Person("Олег", "Смирнов", new DateTime(1979, 7, 5));
+            var kozlova = new Person("Мария", "Козлова", new DateTime(1992, 11, 23));
+            var volkov = new Person("Антон", "Волков", new DateTime(1998, 2, 17));
+
+            var magazine = new Magazine("Программист", Frequency.Monthly, date, 5000);
+            magazine.AddEditors(petrov, smirnov);
+            magazine.AddArticles(
+                new Article(petrov, "Новое в C#", 4.8),
+                new Article(kozlova, "Коллекции в C#", 4.2),
+                new Article(volkov, "Квантовые компьютеры", 3.6));
+            Console.WriteLine(magazine);
+            Console.WriteLine(magazine.ToShortString());
         }
     }
 }
