@@ -34,6 +34,9 @@ namespace MagazineProject.Part2
                 new Article(volkov, "Квантовые компьютеры", 3.6));
             Console.WriteLine(magazine);
             Console.WriteLine(magazine.ToShortString());
+
+            Console.WriteLine("\n=== 4. Свойство Edition ===");
+            Console.WriteLine(magazine.Edition);
         }
     }
 }

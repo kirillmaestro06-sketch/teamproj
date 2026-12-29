@@ -59,6 +59,17 @@ namespace MagazineProject.Part2
             get { return AverageRating; }
         }
 
+        public Edition Edition
+        {
+            get { return new Edition(title, releaseDate, circulation); }
+            set
+            {
+                Title = value.Title;
+                ReleaseDate = value.ReleaseDate;
+                Circulation = value.Circulation;
+            }
+        }
+
         public void AddArticles(params Article[] newArticles)
         {
             if (newArticles != null) articles.AddRange(newArticles);
