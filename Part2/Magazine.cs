@@ -115,5 +115,11 @@ namespace MagazineProject.Part2
             foreach (Article a in articles) copy.articles.Add(a.DeepCopy());
             return copy;
         }
+
+        public IEnumerable ArticlesWithRatingAbove(double min)
+        {
+            foreach (Article a in articles)
+                if (a.Rating > min) yield return a;
+        }
     }
 }

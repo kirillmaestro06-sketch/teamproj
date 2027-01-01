@@ -5,6 +5,12 @@ namespace MagazineProject.Part2
 {
     class Demo
     {
+        static void Print(string header, IEnumerable items)
+        {
+            Console.WriteLine($"\n=== {header} ===");
+            foreach (object item in items) Console.WriteLine(item);
+        }
+
         public static void Run()
         {
             var date = new DateTime(2026, 12, 1);
@@ -47,6 +53,8 @@ namespace MagazineProject.Part2
             magazine.AddArticles(new Article(kozlova, "Паттерны проектирования", 4.5));
             Console.WriteLine("Копия:\n" + copy);
             Console.WriteLine("Изменённый оригинал:\n" + magazine);
+
+            Print("6. Статьи с рейтингом выше 4", magazine.ArticlesWithRatingAbove(4));
         }
     }
 }
