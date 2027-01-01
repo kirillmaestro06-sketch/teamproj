@@ -55,6 +55,7 @@ namespace MagazineProject.Part2
             Console.WriteLine("Изменённый оригинал:\n" + magazine);
 
             Print("6. Статьи с рейтингом выше 4", magazine.ArticlesWithRatingAbove(4));
+            Print("7. Статьи со строкой \"C#\" в названии", magazine.ArticlesWithTitle("C#"));
         }
     }
 }

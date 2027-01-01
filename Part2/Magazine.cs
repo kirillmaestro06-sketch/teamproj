@@ -121,5 +121,11 @@ namespace MagazineProject.Part2
             foreach (Article a in articles)
                 if (a.Rating > min) yield return a;
         }
+
+        public IEnumerable ArticlesWithTitle(string part)
+        {
+            foreach (Article a in articles)
+                if (a.Title.Contains(part)) yield return a;
+        }
     }
 }
